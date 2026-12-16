@@ -51,23 +51,27 @@ function drawBoard() {
 }
 
 function mouseClicked() {
-    let row = getIndex(mouseX);
-    let col = getIndex(mouseY);
+    // Check that the player clicked on the board rather than somewhere
+    // else on the page.
+    if (mouseX >= 0 && mouseX <= width && mouseY >= 0 && mouseY <= height) {
+        let row = getIndex(mouseX);
+        let col = getIndex(mouseY);
 
-    // TODO: Handle the current player's turn.
-    // If the clicked square is empty, update the board array to put 
-    // the current player's mark ("X" or "O") in the square. Then, 
-    // draw the board. 
+        // TODO: Handle the current player's turn.
+        // If the clicked square is empty, update the board array to put 
+        // the current player's mark ("X" or "O") in the square. Then, 
+        // draw the board. 
 
 
-    if (checkWinner()) {
-        console.log(currentPlayer, "wins!");
-        // Game over. The current player has won.
-        // Optional: Add some feedback (e.g. a line or a message) to show that
-        // the game is over.
-    } else {
-        // This is a ternary. Google it to learn about the syntax.
-        currentPlayer = currentPlayer === PLAYER1 ? PLAYER2 : PLAYER1;
+        if (checkWinner()) {
+            console.log(currentPlayer, "wins!");
+            // Game over. The current player has won.
+            // Optional: Add some feedback (e.g. a line or a message) to show that
+            // the game is over.
+        } else {
+            // This is a ternary. Google it to learn about the syntax.
+            currentPlayer = currentPlayer === PLAYER1 ? PLAYER2 : PLAYER1;
+        }
     }
 
 }
